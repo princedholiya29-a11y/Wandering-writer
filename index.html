@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>મારું સાહિત્ય જગત</title>
+    
+    <!-- Tailwind CSS (Design mate) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Gujarati Font (Google Fonts) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Serif+Gujarati:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Phone ma font barabar dekhay tena mate */
+        body {
+            font-family: 'Noto Sans Gujarati', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .content-text {
+            font-family: 'Noto Serif Gujarati', serif;
+            white-space: pre-line; /* Aa line break mate jaruri che */
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="max-w-xl mx-auto min-h-screen bg-white shadow-xl relative">
+        
+        <!-- HEADER SECTION (Tamaru Naam ane Intro) -->
+        <header class="bg-indigo-600 text-white p-6 rounded-b-3xl shadow-md">
+            <h1 class="text-3xl font-bold mb-2">મારી કલમે... ✒️</h1>
+            <p class="text-indigo-100 text-sm">મારું સાહિત્ય, મારા વિચારો અને મારી ગઝલો.</p>
+            
+            <!-- Social Media Links -->
+            <div class="mt-4 flex gap-3">
+                <a href="#" class="bg-white/20 px-3 py-1 rounded-full text-xs hover:bg-white/30 transition">Instagram</a>
+                <a href="#" class="bg-white/20 px-3 py-1 rounded-full text-xs hover:bg-white/30 transition">Share</a>
+            </div>
+        </header>
+
+        <!-- TABS (Lekh ane Gajal alag padva mate) -->
+        <nav class="sticky top-0 bg-white z-10 border-b border-gray-200 pt-4 px-4 shadow-sm">
+            <div class="flex justify-between px-4">
+                <button onclick="filterPosts('all')" id="tab-all" class="tab-btn pb-3 text-indigo-600 border-b-2 border-indigo-600 font-bold w-1/3">બધું (All)</button>
+                <button onclick="filterPosts('article')" id="tab-article" class="tab-btn pb-3 text-gray-500 border-b-2 border-transparent hover:text-gray-700 w-1/3">લેખ</button>
+                <button onclick="filterPosts('ghazal')" id="tab-ghazal" class="tab-btn pb-3 text-gray-500 border-b-2 border-transparent hover:text-gray-700 w-1/3">ગઝલ</button>
+            </div>
+        </nav>
+
+        <!-- CONTENT LIST (Ahiya badhi post dekhase) -->
+        <main id="posts-container" class="p-4 space-y-4 pb-20">
+            <!-- Posts JavaScript thi ahiya avse -->
+        </main>
+
+        <!-- FULL POST MODAL (Post vanchva mate nu popup) -->
+        <div id="reader-modal" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+            <div class="bg-white w-full h-full max-w-lg rounded-2xl overflow-hidden flex flex-col relative">
+                
+                <!-- Modal Header -->
+                <div class="p-4 border-b flex justify-between items-center bg-gray-50">
+                    <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 font-bold flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                        પાછા જાઓ (Back)
+                    </button>
+                </div>
+
+                <!-- Modal Content -->
+                <div class="p-6 overflow-y-auto flex-1">
+                    <span id="m-category" class="text-xs font-bold text-indigo-500 bg-indigo-50 px-2 py-1 rounded">CATEGORY</span>
+                    <h2 id="m-title" class="text-2xl font-bold mt-2 mb-1 text-gray-900">Title Here</h2>
+                    <p id="m-date" class="text-xs text-gray-400 mb-6">Date</p>
+                    
+                    <div id="m-body" class="content-text text-lg leading-8 text-gray-800">
+                        <!-- Main content here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ==================================================
+        // AHIYA TAMARE TAMARU LAKHAN ADD KARVANU CHE
+        // ==================================================
+        
+        const posts = [
+            {
+                id: 1,
+                title: "સ્મરણ",
+                category: "ghazal",  // category 'ghazal' rakhvi
+                date: "20 Nov 2025",
+                preview: "તમારી યાદોનું વાદળ ઘેરાયું છે...",
+                // Niche 'content' ma tamari aakhi gajal lakho
+                content: `તમારી યાદોનું વાદળ ઘેરાયું છે,
+મનનું આકાશ આજે ભીંજાયું છે.
+
+શબ્દો શોધવા નીકળ્યો હતો હું,
+ત્યાં તો મૌન તમારું અથડાયું છે.
+
+દૂર છો છતાં કેટલા પાસે લાગો છો,
+જાણે શ્વાસમાં નામ તમારું વણાયું છે.`
+            },
+            {
+                id: 2,
+                title: "જીવન અને સંઘર્ષ",
+                category: "article", // category 'article' rakhvi
+                date: "18 Nov 2025",
+                preview: "જીવનમાં આવતી મુશ્કેલીઓ આપણને તોડવા નહીં...",
+                content: `જીવનમાં આવતી મુશ્કેલીઓ આપણને તોડવા નહીં, પણ ઘડવા આવે છે.
+
+જેમ સોનું તપ્યા વગર કુંદન નથી બનતું, તેમ માણસ પણ સંઘર્ષ વગર શ્રેષ્ઠ નથી બની શકતો. આપણે ઘણીવાર નાની નિષ્ફળતાથી ડરી જઈએ છીએ, પણ યાદ રાખવું જોઈએ કે રાત જેટલી અંધારી હોય, સવાર એટલી જ નજીક હોય છે.
+
+બસ, ચાલતા રહેવું એ જ જીવન છે.`
+            },
+            // Hve navi post add karva mate upar mujab no block copy kari ahiya paste karvo
+        ];
+
+        // ==================================================
+        // SYSTEM CODE (AA MA FERFAR NAHI KARVO)
+        // ==================================================
+        
+        const container = document.getElementById('posts-container');
+        const modal = document.getElementById('reader-modal');
+
+        function renderPosts(filter) {
+            container.innerHTML = '';
+            const data = filter === 'all' ? posts : posts.filter(p => p.category === filter);
+            
+            if(data.length === 0) {
+                container.innerHTML = '<div class="text-center p-10 text-gray-400">હજુ કઈ લખ્યું નથી.</div>';
+                return;
+            }
+
+            data.forEach(post => {
+                const tagColor = post.category === 'ghazal' ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700';
+                const tagName = post.category === 'ghazal' ? 'ગઝલ' : 'લેખ';
+                
+                const html = `
+                <div onclick="openModal(${post.id})" class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition cursor-pointer">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="${tagColor} px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide">${tagName}</span>
+                        <span class="text-gray-400 text-xs">${post.date}</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-1">${post.title}</h3>
+                    <p class="text-gray-500 text-sm line-clamp-2 font-serif">${post.preview}</p>
+                    <div class="mt-3 text-indigo-600 text-xs font-semibold">વાંચવા માટે ક્લિક કરો &rarr;</div>
+                </div>`;
+                container.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        function filterPosts(type) {
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('text-indigo-600', 'border-indigo-600', 'font-bold');
+                b.classList.add('text-gray-500', 'border-transparent');
+            });
+            document.getElementById('tab-'+type).classList.add('text-indigo-600', 'border-indigo-600', 'font-bold');
+            document.getElementById('tab-'+type).classList.remove('text-gray-500', 'border-transparent');
+            renderPosts(type);
+        }
+
+        function openModal(id) {
+            const post = posts.find(p => p.id === id);
+            if(!post) return;
+
+            document.getElementById('m-title').innerText = post.title;
+            document.getElementById('m-body').innerText = post.content;
+            document.getElementById('m-date').innerText = post.date;
+            document.getElementById('m-category').innerText = post.category === 'ghazal' ? 'GHAZAL' : 'ARTICLE';
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Start
+        renderPosts('all');
+    </script>
+</body>
+</html>
+
+
+  
